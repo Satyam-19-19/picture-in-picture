@@ -1,0 +1,78 @@
+{
+  "name": "live-preview-pip",
+  "displayName": "Live Preview PiP",
+  "description": "Floating always-on-top Picture-in-Picture preview window for React, Vite, Next.js, Vue, Angular and other web projects.",
+  "version": "2.0.0",
+  "publisher": "satyam-dev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/live-preview-pip"
+  },
+  "homepage": "https://github.com/your-username/live-preview-pip",
+  "bugs": {
+    "url": "https://github.com/your-username/live-preview-pip/issues"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization",
+    "Testing"
+  ],
+  "keywords": [
+    "pip",
+    "picture-in-picture",
+    "preview",
+    "react",
+    "vite",
+    "nextjs",
+    "vue",
+    "angular",
+    "frontend",
+    "development"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onCommand:livePreviewPip.open"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "livePreviewPip.open",
+        "title": "Live Preview PiP: Open Window"
+      }
+    ],
+    "configuration": {
+      "title": "Live Preview PiP",
+      "properties": {
+        "livePreviewPip.autoReconnect": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically reconnect when a dev server becomes available."
+        },
+        "livePreviewPip.alwaysOnTop": {
+          "type": "boolean",
+          "default": true,
+          "description": "Keep the PiP window above other windows."
+        },
+        "livePreviewPip.defaultOpacity": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.3,
+          "maximum": 1,
+          "description": "Default opacity of the PiP window."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.6.0",
+    "vscode": "^1.1.37"
+  }
+}

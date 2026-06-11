@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;"
+    />
+
+    <title>Live Preview PiP</title>
+
+    <link rel="stylesheet" href="./floating.css" />
+  </head>
+
+  <body>
+    <div id="titlebar">
+      <div class="left-controls">
+        <input id="urlInput" type="text" placeholder="http://localhost:5173" />
+
+        <button id="goBtn">Go</button>
+
+        <button id="refreshBtn">⟳</button>
+
+        <button id="browserBtn">🌐</button>
+      </div>
+
+      <div class="right-controls">
+        <select id="devicePreset">
+          <option value="">Presets</option>
+
+          <option value="375x667">iPhone SE</option>
+
+          <option value="390x844">iPhone 14</option>
+
+          <option value="412x915">Pixel 7</option>
+
+          <option value="1366x768">Laptop</option>
+
+          <option value="1920x1080">Desktop</option>
+        </select>
+
+        <button id="zoomOutBtn">−</button>
+
+        <span id="zoomLabel"> 100% </span>
+
+        <button id="zoomInBtn">+</button>
+
+        <button id="resetZoomBtn">100%</button>
+
+        <button id="screenshotBtn">📷</button>
+
+        <input id="opacityRange" type="range" min="30" max="100" value="100" />
+
+        <button id="clickThroughBtn">⧉</button>
+      </div>
+    </div>
+
+    <div id="statusBar">
+      <span id="statusText"> Waiting for preview... </span>
+    </div>
+
+    <div id="previewContainer">
+      <iframe id="previewFrame" src="about:blank"></iframe>
+    </div>
+
+    <script src="./floating.js"></script>
+  </body>
+</html>
